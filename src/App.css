@@ -1,0 +1,420 @@
+/* --- RESET E LAYOUT GENERALE --- */
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- HEADER E STATISTICHE --- */
+header {
+  border-bottom: 2px solid #eaeaea;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+}
+
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Ridotto leggermente per far stare i nuovi tasti */
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.collection-stats {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border-left: 5px solid #28a745;
+  font-size: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* --- NUOVI TASTI AGGIUNGI E FILTRI --- */
+.toggle-btn {
+  background: white;
+  border: 1px solid #ced4da;
+  padding: 10px 20px;
+  border-radius: 25px; /* Arrotondati */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.toggle-btn:hover {
+  background-color: #f1f3f5;
+  border-color: #adb5bd;
+}
+
+.toggle-btn.active {
+  background-color: #6a1b9a; /* Viola come i tuoi titoli */
+  color: white;
+  border-color: #6a1b9a;
+}
+
+/* --- SEZIONE FILTRI A SCOMPARSA --- */
+.filter-section {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  animation: slideDown 0.3s ease-out;
+}
+
+.filter-section input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.clear-btn {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  padding: 0 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #666;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: 1px solid #ced4da;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #6a1b9a;
+  box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.1);
+}
+
+.sort-select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background: white;
+  cursor: pointer;
+}
+
+/* --- TABS --- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tab {
+  padding: 10px 25px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6c757d;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  color: #6a1b9a;
+  border-bottom-color: #6a1b9a;
+}
+
+/* --- FORM AGGIUNTA --- */
+.add-form-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group select {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+.btn-add {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-add:hover {
+  background: #000;
+}
+
+/* --- GRIGLIA E CARD --- */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.vinyl-card {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* --- FIX DEFINITIVO TASTI SOVRAPPOSTI --- */
+.image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #eee;
+  overflow: hidden; /* FONDAMENTALE per l'effetto zoom */
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease; /* Controlla la velocità dello zoom */
+}
+
+/* Effetto zoom quando passi il mouse sulla card */
+.vinyl-card:hover .image-container img {
+  transform: scale(1.1);
+}
+
+/* Questo contenitore tiene i tasti allineati */
+.card-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex; /* Allinea i figli in orizzontale */
+  flex-direction: row; /* Forza la riga */
+  gap: 8px; /* SPAZIO TRA I TASTI */
+  z-index: 10;
+  opacity: 0; /* Nasconde il contenitore di default */
+  transition: opacity 0.3s ease; /* Rende l'apparizione fluida */
+  pointer-events: none; /* Impedisce di cliccare per errore quando è invisibile */
+}
+
+/* Quando passi il mouse sopra la card, mostra il contenitore dei tasti */
+.vinyl-card:hover .card-actions {
+  opacity: 1; /* Rende visibile */
+  pointer-events: auto; /* Riattiva i click sui bottoni */
+}
+
+/* Stile comune per i bottoni circolari */
+.info-btn,
+.remove-btn {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.info-btn:hover,
+.remove-btn:hover {
+  transform: scale(1.15);
+}
+
+.info-btn {
+  background-color: #007bff;
+}
+.remove-btn {
+  background-color: #dc3545;
+}
+
+/* --- INFO CARD --- */
+.card-info {
+  padding: 15px;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: bold;
+  color: #6a1b9a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.price-tag {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* --- MODAL (OVERLAY INFO) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.modal-img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.cond-badge {
+  background: #f1f3f5;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  border: 1px solid #dee2e6;
+  font-size: 12px;
+}
+
+.move-to-col-btn {
+  margin-top: 10px;
+  width: 100%;
+  background-color: #28a745; /* Verde per indicare un'azione positiva */
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.move-to-col-btn:hover {
+  background-color: #218838;
+}
+
+/* Nel file App.css, aggiungi o modifica queste regole */
+
+.card-info .artist {
+  margin-bottom: 0px; /* Rimuove il margine inferiore predefinito dell'artista */
+}
+
+.card-info .year-text {
+  margin-top: 6px; /* Imposta lo spazio ridotto sopra l'anno (controlla la distanza artista-anno) */
+  /* Altri stili precedentemente suggeriti */
+  font-size: 13px;
+  color: #888;
+}
+
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 10px 15px;
+  cursor: pointer;
+  background: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.custom-file-upload:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
